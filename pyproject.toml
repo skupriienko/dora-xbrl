@@ -1,0 +1,89 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dora-roi-xbrlcsv-gate"
+version = "1.0.0"
+description = "Zero-dependency EU DORA (ITS (EU) 2024/2956) 15-Table Register of Information (RoI) xBRL-CSV, Foreign-Key, EUID & ISO 17442 LEI Pre-Flight Validator"
+readme = "README.md"
+authors = [
+  { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
+]
+license = "Apache-2.0"
+license-files = ["LICENSE", "LICENSE-COMMERCIAL.md", "NOTICE"]
+requires-python = ">=3.11"
+keywords = [
+  "dora",
+  "eu-dora",
+  "xbrl-csv",
+  "eba-dpm",
+  "lei",
+  "iso-17442",
+  "gleif",
+  "mcp",
+  "regtech",
+  "fintech",
+  "compliance"
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Financial and Insurance Industry",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Rust",
+  "Topic :: Office/Business :: Financial",
+  "Topic :: Software Development :: Quality Assurance",
+  "Typing :: Typed"
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+  "pytest-cov>=5.0.0",
+  "ruff>=0.4.0",
+  "mypy>=1.10.0",
+  "build>=1.2.0"
+]
+
+[project.scripts]
+dora-roi-xbrlcsv-gate = "dora_roi_xbrlcsv_gate.cli:main"
+dora-roi-xbrlcsv-gate-mcp = "dora_roi_xbrlcsv_gate.mcp_server:main"
+
+[project.urls]
+Homepage = "https://github.com/skupriienko/dora-roi-xbrlcsv-gate"
+Repository = "https://github.com/skupriienko/dora-roi-xbrlcsv-gate.git"
+Issues = "https://github.com/skupriienko/dora-roi-xbrlcsv-gate/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+dora_roi_xbrlcsv_gate = ["py.typed"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = "-v --strict-markers"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "S"]
+ignore = []
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_return_any = true
+warn_unused_configs = true

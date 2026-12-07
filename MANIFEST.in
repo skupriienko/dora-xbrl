@@ -1,0 +1,6 @@
+include LICENSE
+include LICENSE-COMMERCIAL.md
+include README.md
+recursive-include src/dora_roi_xbrlcsv_gate py.typed
+recursive-include examples *.py
+recursive-include rust Cargo.toml *.rs

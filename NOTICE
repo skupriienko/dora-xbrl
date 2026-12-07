@@ -1,0 +1,8 @@
+dora-roi-xbrlcsv-gate
+Copyright 2026 Serhii Kupriienko
+
+This product includes software developed for EU DORA (Regulation (EU) 2022/2554)
+and ITS (EU) 2024/2956 Register of Information (RoI) pre-flight validation.
+
+Licensed under the Apache License, Version 2.0 (see LICENSE) for the open-source core,
+with optional Commercial License terms (see LICENSE-COMMERCIAL.md) for enterprise deployments.
