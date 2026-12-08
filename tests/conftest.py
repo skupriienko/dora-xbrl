@@ -7,7 +7,7 @@ import io
 import json
 import zipfile
 
-from dora_roi_xbrlcsv_gate.models import CANONICAL_OJ_TEMPLATE_CODES
+from dora_xbrl.models import CANONICAL_OJ_TEMPLATE_CODES
 
 VALID_LEI = "5493001KJTIIGC8Y1R12"
 

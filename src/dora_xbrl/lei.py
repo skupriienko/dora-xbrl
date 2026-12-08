@@ -49,8 +49,8 @@ class GleifClient:
     BASE_URL = "https://api.gleif.org/api/v1/lei-records"
     DEFAULT_HEADERS = {
         "User-Agent": (
-            "Mozilla/5.0 (compatible; dora-roi-xbrlcsv-gate/1.0.0; "
-            "+https://github.com/skupriienko/dora-roi-xbrlcsv-gate)"
+            "Mozilla/5.0 (compatible; dora-xbrl/1.0.0; "
+            "+https://github.com/skupriienko/dora-xbrl)"
         ),
         "Accept": "application/vnd.api+json, application/json;q=0.9",
         "Accept-Language": "en-GB,en;q=0.9",

@@ -1,4 +1,4 @@
-"""CLI entrypoint for dora-roi-xbrlcsv-gate."""
+"""CLI entrypoint for dora-xbrl."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ from .license_guard import check_license
 from .models import DORA_ROI_RULES, DORA_ROI_TABLES, ValidationReport
 from .validator import DoraRoiValidator
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 
 
 def _run_selftest() -> dict[str, Any]:
@@ -97,7 +97,7 @@ def _print_report(report: ValidationReport, *, as_json: bool) -> int:
 def main(argv: list[str] | None = None) -> int:
     """Run the DORA RoI CLI."""
     parser = argparse.ArgumentParser(
-        prog="dora-roi-xbrlcsv-gate",
+        prog="dora-xbrl",
         description="EU DORA RoI xBRL-CSV & LEI/DPM Pre-Flight Gate",
     )
     sub = parser.add_subparsers(dest="command", required=True)
@@ -182,11 +182,11 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "version":
         lic = check_license()
-        payload = {"name": "dora-roi-xbrlcsv-gate", "version": VERSION, "license": lic.to_dict()}
+        payload = {"name": "dora-xbrl", "version": VERSION, "license": lic.to_dict()}
         if args.json:
             print(json.dumps(payload, indent=2))
         else:
-            print(f"dora-roi-xbrlcsv-gate {VERSION} ({lic.tier})")
+            print(f"dora-xbrl {VERSION} ({lic.tier})")
         return 0
 
     if args.command == "lei":

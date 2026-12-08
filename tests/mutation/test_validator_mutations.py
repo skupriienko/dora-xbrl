@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 from conftest import build_valid_15_tables, build_valid_zip_bytes
 
-from dora_roi_xbrlcsv_gate import DoraRoiValidator
+from dora_xbrl import DoraRoiValidator
 
 
 @pytest.mark.parametrize(

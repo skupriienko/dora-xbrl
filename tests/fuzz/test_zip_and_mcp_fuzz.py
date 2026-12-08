@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import random
 
-from dora_roi_xbrlcsv_gate import DoraRoiValidator, validate_lei_checksum
-from dora_roi_xbrlcsv_gate.mcp_server import MAX_MESSAGE_BYTES, handle_raw_line
+from dora_xbrl import DoraRoiValidator, validate_lei_checksum
+from dora_xbrl.mcp_server import MAX_MESSAGE_BYTES, handle_raw_line
 
 
 def test_fuzz_zip_bytes_never_raises() -> None:

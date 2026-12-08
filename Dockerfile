@@ -15,4 +15,4 @@ EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \
   CMD dora-roi-lint healthcheck --url http://127.0.0.1:8080/health || exit 1
 
-CMD ["uvicorn", "dora_roi_xbrlcsv_gate.api:app", "--host", "0.0.0.0", "--port", "8080"]
+CMD ["uvicorn", "dora_xbrl.api:app", "--host", "0.0.0.0", "--port", "8080"]

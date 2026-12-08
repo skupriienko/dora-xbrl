@@ -3,9 +3,9 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "dora-roi-xbrlcsv-gate"
-version = "1.0.0"
-description = "Zero-dependency EU DORA (ITS (EU) 2024/2956) 15-Table Register of Information (RoI) xBRL-CSV, Foreign-Key, EUID & ISO 17442 LEI Pre-Flight Validator"
+name = "dora-xbrl"
+version = "1.0.1"
+description = "Catch EU DORA (ITS 2024/2956) 15-table Register of Information failures before NCA submission. Validates xBRL-CSV foreign keys, EUIDs, and ISO 17442 LEI checksums offline."
 readme = "README.md"
 authors = [
   { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
@@ -52,19 +52,19 @@ dev = [
 ]
 
 [project.scripts]
-dora-roi-xbrlcsv-gate = "dora_roi_xbrlcsv_gate.cli:main"
-dora-roi-xbrlcsv-gate-mcp = "dora_roi_xbrlcsv_gate.mcp_server:main"
+dora-xbrl = "dora_xbrl.cli:main"
+dora-xbrl-mcp = "dora_xbrl.mcp_server:main"
 
 [project.urls]
-Homepage = "https://github.com/skupriienko/dora-roi-xbrlcsv-gate"
-Repository = "https://github.com/skupriienko/dora-roi-xbrlcsv-gate.git"
-Issues = "https://github.com/skupriienko/dora-roi-xbrlcsv-gate/issues"
+Homepage = "https://github.com/skupriienko/dora-xbrl"
+Repository = "https://github.com/skupriienko/dora-xbrl.git"
+Issues = "https://github.com/skupriienko/dora-xbrl/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-dora_roi_xbrlcsv_gate = ["py.typed"]
+dora_xbrl = ["py.typed"]
 
 [tool.pytest.ini_options]
 minversion = "8.0"
@@ -87,3 +87,7 @@ python_version = "3.11"
 strict = true
 warn_return_any = true
 warn_unused_configs = true
+
+[tool.mutmut]
+paths_to_mutate = ["src/dora_xbrl"]
+tests_dir = ["tests"]

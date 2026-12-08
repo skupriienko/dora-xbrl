@@ -9,8 +9,8 @@ from pathlib import Path
 
 from conftest import VALID_LEI, build_valid_15_tables, build_valid_zip_bytes
 
-from dora_roi_xbrlcsv_gate.cli import main as cli_main
-from dora_roi_xbrlcsv_gate.mcp_server import MCP_PROTOCOL_VERSION, serve_stdio
+from dora_xbrl.cli import main as cli_main
+from dora_xbrl.mcp_server import MCP_PROTOCOL_VERSION, serve_stdio
 
 
 def test_cli_end_to_end(tmp_path: Path, capsys: object) -> None:

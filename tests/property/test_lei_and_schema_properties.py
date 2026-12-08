@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import string
 
-from dora_roi_xbrlcsv_gate import DORA_ROI_TABLES, normalize_template_code, validate_lei_checksum
+from dora_xbrl import DORA_ROI_TABLES, normalize_template_code, validate_lei_checksum
 
 
 def _compute_lei_check_digits(body18: str) -> str:

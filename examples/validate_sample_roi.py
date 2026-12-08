@@ -1,6 +1,6 @@
 """Example: Validate a sample ITS (EU) 2024/2956 DORA RoI dataset in memory."""
 
-from dora_roi_xbrlcsv_gate import DoraRoiValidator
+from dora_xbrl import DoraRoiValidator
 
 
 def main() -> None:

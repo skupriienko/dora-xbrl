@@ -1,6 +1,6 @@
 # Commercial License & Community Grant (`LICENSE-COMMERCIAL.md`)
 
-**Copyright (c) 2026 Serhii Kupriienko (`dora-roi-xbrlcsv-gate`). All rights reserved.**
+**Copyright (c) 2026 Serhii Kupriienko (`dora-xbrl`). All rights reserved.**
 
 This repository operates under an **Open-Core Dual-Contour Model** combining an open-source core (**`Apache-2.0`**, [`LICENSE`](LICENSE)) with a commercial **Common Paper Software License Agreement (Version 1.0)** Cover Page and RegTech Additional Conditions (`$189/mo` Enterprise tier).
 
@@ -27,10 +27,10 @@ Subject to compliance with this Agreement, Licensor grants a **no-cost Community
 2. Commercial organizations that, together with all corporate affiliates, employ **strictly fewer than 200 employees** (`< 200` total headcount) AND generate **less than $10M USD** in annual gross revenue, provided the deployment is for internal compliance/engineering use only and is **not** resold as a hosted SaaS, MSP, or multi-tenant GRC gateway.
 
 ### 2.2 Commercial Enterprise Subscription (`$189.00/mo` per Workspace / Gateway)
-A paid commercial subscription (**`$189.00/month` per workspace/gateway**, provisioned via Merchant-of-Record [`/v1/webhooks/mor`](src/dora_roi_xbrlcsv_gate/api.py) with an active `dora_gate_live_...` token supplied in header `X-DORA-Gate-License` when `DORA_GATE_ENFORCE_LICENSE=1`) is **mandatory** where ANY of the following applies:
+A paid commercial subscription (**`$189.00/month` per workspace/gateway**, provisioned via Merchant-of-Record [`/v1/webhooks/mor`](src/dora_xbrl/api.py) with an active `dora_gate_live_...` token supplied in header `X-DORA-Gate-License` when `DORA_GATE_ENFORCE_LICENSE=1`) is **mandatory** where ANY of the following applies:
 1. **200+ Employee Threshold:** Customer (including parent, subsidiary, or affiliated entities) has **200 or more employees** (`>= 200`) or **`>= $10M USD`** annual gross revenue.
 2. **Regulated NCA Pre-Submission & Paid MCP Governance:** Production use of team-wide FastAPI/Docker `xBRL-CSV` ZIP gating (`POST /v1/validate/zip`), Paid MCP tool execution (`POST /mcp` `tools/call`), or SHA-256 WORM validation ledger reports (`/v1/audit/summary`).
-3. **Commercial Multi-Tenant / Managed Hosting:** Offering `dora-roi-xbrlcsv-gate` Control Plane or validation APIs to third parties as a hosted SaaS or embedded GRC service.
+3. **Commercial Multi-Tenant / Managed Hosting:** Offering `dora-xbrl` Control Plane or validation APIs to third parties as a hosted SaaS or embedded GRC service.
 
 ### 2.3 General Cap Amount (Limitation of Liability)
 To the maximum extent permitted by applicable law, Licensor's total cumulative liability arising out of or relating to this Agreement or the Software shall not exceed the **General Cap Amount**, equal to **100% of the subscription fees actually paid by Customer to Licensor (or its Merchant-of-Record) in the twelve (12) months immediately preceding the event giving rise to liability** (or **$100.00 USD** aggregate for `$0` Community Seed or evaluation use).
@@ -45,7 +45,7 @@ To the maximum extent permitted by applicable law, Licensor's total cumulative l
 
 ## 3. Additional Conditions (RegTech Non-Reliance, `"AS IS"` Disclaimer & Exclusion of Regulatory Fines)
 
-1. **Technical Pre-Flight Aid Only (No Legal or Regulatory Guarantee):** `dora-roi-xbrlcsv-gate` is an automated technical linter and pre-flight validation utility. A passing report (`valid: true`) does **not** constitute legal, compliance, or audit advice, nor does it guarantee acceptance of any filing by a National Competent Authority (NCA) or European Supervisory Authority (EBA, EIOPA, ESMA).
+1. **Technical Pre-Flight Aid Only (No Legal or Regulatory Guarantee):** `dora-xbrl` is an automated technical linter and pre-flight validation utility. A passing report (`valid: true`) does **not** constitute legal, compliance, or audit advice, nor does it guarantee acceptance of any filing by a National Competent Authority (NCA) or European Supervisory Authority (EBA, EIOPA, ESMA).
 2. **Non-Delegable Responsibility under EU DORA (`Regulation (EU) 2022/2554`, Article 28(1)(a)):** Customer acknowledges that under **Article 28(1)(a)** of DORA, the regulated financial entity remains at all times fully and solely responsible for compliance with DORA, `ITS (EU) 2024/2956`, and all regulatory reporting obligations. Licensor is not a filing agent, GRC auditor, or Critical ICT Third-Party Service Provider (CTPP).
 3. **Warranty Disclaimer (`"AS IS"`):** THE SOFTWARE AND VALIDATION RULES ARE PROVIDED **`"AS IS"`** AND `"AS AVAILABLE"` WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR REGULATORY FILING, NON-INFRINGEMENT, OR COMPLETE COVERAGE OF EVOLVING EBA DPM / XBRL FORMULA RULES.
 4. **Exclusion of Regulatory Fines & Consequential Damages:** IN NO EVENT SHALL LICENSOR BE LIABLE FOR ANY **ADMINISTRATIVE PENALTIES, SUPERVISORY FINES (INCLUDING UNDER DORA ARTICLE 50 OR NATIONAL IMPLEMENTING LAWS), NCA REJECTIONS OR FILING DELAYS, AUDIT OR REMEDIATION COSTS, LOST PROFITS, LOST REVENUE, OR INDIRECT, INCIDENTAL, SPECIAL, OR CONSEQUENTIAL DAMAGES**, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.

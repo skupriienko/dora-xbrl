@@ -1,4 +1,4 @@
-"""Dual-contour license guard for dora-roi-xbrlcsv-gate (Apache-2.0 / Commercial)."""
+"""Dual-contour license guard for dora-xbrl (Apache-2.0 / Commercial)."""
 
 from __future__ import annotations
 

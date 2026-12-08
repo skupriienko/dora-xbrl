@@ -8,7 +8,7 @@ from pathlib import Path
 
 from conftest import VALID_LEI, build_valid_15_tables, build_valid_zip_bytes
 
-from dora_roi_xbrlcsv_gate import (
+from dora_xbrl import (
     CANONICAL_OJ_TEMPLATE_CODES,
     DORA_ROI_TABLES,
     DoraRoiValidator,
@@ -19,7 +19,7 @@ from dora_roi_xbrlcsv_gate import (
     require_pro_license,
     validate_lei_checksum,
 )
-from dora_roi_xbrlcsv_gate.license_guard import verify_signed_token
+from dora_xbrl.license_guard import verify_signed_token
 
 
 def test_lei_checksum_valid_and_invalid() -> None:
