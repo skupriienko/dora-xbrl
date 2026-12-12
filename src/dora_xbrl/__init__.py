@@ -39,4 +39,4 @@ __all__ = [
     "validate_lei_checksum",
 ]
 
-__version__ = "1.0.1"
+__version__ = "1.0.2"

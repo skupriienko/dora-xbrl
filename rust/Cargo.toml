@@ -1,6 +1,6 @@
 [package]
 name = "dora_roi_core"
-version = "1.0.1"
+version = "1.0.2"
 edition = "2021"
 description = "High-speed Rust/PyO3 core for ISO 17442 LEI mod-97-10 checksums and DORA RoI batch pre-scanning"
 license = "Apache-2.0"

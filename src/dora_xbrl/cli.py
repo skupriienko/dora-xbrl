@@ -15,7 +15,7 @@ from .license_guard import check_license
 from .models import DORA_ROI_RULES, DORA_ROI_TABLES, ValidationReport
 from .validator import DoraRoiValidator
 
-VERSION = "1.0.1"
+VERSION = "1.0.2"
 
 
 def _run_selftest() -> dict[str, Any]:
