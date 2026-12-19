@@ -152,9 +152,7 @@ def _dispatch_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
             if not isinstance(v, list):
                 return _tool_text_result({"error": f"Table '{k}' must be a list of row objects."}, is_error=True)
             coerced[str(k)] = [
-                {str(ck): "" if cv is None else str(cv) for ck, cv in row.items()}
-                for row in v
-                if isinstance(row, dict)
+                {str(ck): "" if cv is None else str(cv) for ck, cv in row.items()} for row in v if isinstance(row, dict)
             ]
         report = validator.validate_tables(coerced)
         return _tool_text_result(report.to_dict(), is_error=not report.valid)

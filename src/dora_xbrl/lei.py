@@ -48,10 +48,7 @@ class GleifClient:
 
     BASE_URL = "https://api.gleif.org/api/v1/lei-records"
     DEFAULT_HEADERS = {
-        "User-Agent": (
-            "Mozilla/5.0 (compatible; dora-xbrl/1.0.0; "
-            "+https://github.com/skupriienko/dora-xbrl)"
-        ),
+        "User-Agent": ("Mozilla/5.0 (compatible; dora-xbrl/1.0.0; +https://github.com/skupriienko/dora-xbrl)"),
         "Accept": "application/vnd.api+json, application/json;q=0.9",
         "Accept-Language": "en-GB,en;q=0.9",
     }
@@ -72,7 +69,7 @@ class GleifClient:
         url = f"{self.BASE_URL}/{normalized}"
         req = urllib.request.Request(url, headers=self.DEFAULT_HEADERS, method="GET")  # noqa: S310
         try:
-            with urllib.request.urlopen(req, timeout=self._timeout) as resp:  # noqa: S310
+            with urllib.request.urlopen(req, timeout=self._timeout) as resp:  # noqa: S310  # nosec B310
                 status_code = int(resp.status)
                 body = json.loads(resp.read().decode("utf-8"))
             if status_code == 200:
@@ -112,7 +109,7 @@ def check_health_url(url: str, timeout: float = 5.0) -> bool:
         return False
     req = urllib.request.Request(url, headers=GleifClient.DEFAULT_HEADERS, method="GET")  # noqa: S310
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:  # noqa: S310
+        with urllib.request.urlopen(req, timeout=timeout) as resp:  # noqa: S310  # nosec B310
             return int(resp.status) == 200
     except Exception:
         return False

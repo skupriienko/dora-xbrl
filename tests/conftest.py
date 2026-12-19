@@ -131,7 +131,9 @@ def build_valid_zip_bytes(
     """Build a valid EBA xBRL-CSV DORA RoI ZIP archive in memory."""
     tables = build_valid_15_tables()
     files: dict[str, str] = {
-        "META-INF/reportPackage.json": json.dumps({"documentInfo": {"documentType": "https://xbrl.org/report-package/2023"}}),
+        "META-INF/reportPackage.json": json.dumps(
+            {"documentInfo": {"documentType": "https://xbrl.org/report-package/2023"}}
+        ),
         "reports/report.json": json.dumps({"documentInfo": {"documentType": "https://xbrl.org/2021/xbrl-csv"}}),
         "reports/parameters.csv": (
             f"name,value\nentityID,lei:{VALID_LEI}\nrefPeriod,2025-03-31\nbaseCurrency,iso4217:EUR\n"

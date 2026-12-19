@@ -34,26 +34,20 @@ def test_mutation_zip_eba_801_723_808_caught() -> None:
     validator = DoraRoiValidator()
 
     # Trailing comma header (EBA Error 801)
-    bad_801 = build_valid_zip_bytes(
-        override_files={"reports/b_01.01.csv": "c0010,c0020,c0030,c0040,c0050,c0060,\n"}
-    )
+    bad_801 = build_valid_zip_bytes(override_files={"reports/b_01.01.csv": "c0010,c0020,c0030,c0040,c0050,c0060,\n"})
     rep_801 = validator.validate_zip_bytes(bad_801)
     assert rep_801.valid is False
     assert any(i.code == "EBA_ERROR_801_TRAILING_COMMA_HEADER" for i in rep_801.issues)
 
     # Bad parameters.csv header (EBA Rule 723)
-    bad_723 = build_valid_zip_bytes(
-        override_files={"reports/parameters.csv": "param,val\nrefPeriod,2025-03-31\n"}
-    )
+    bad_723 = build_valid_zip_bytes(override_files={"reports/parameters.csv": "param,val\nrefPeriod,2025-03-31\n"})
     rep_723 = validator.validate_zip_bytes(bad_723)
     assert rep_723.valid is False
     assert any(i.code == "RULE_723_INVALID_PARAMETERS_HEADER" for i in rep_723.issues)
 
     # Reported=false but has data (EBA Rule 808)
     bad_808 = build_valid_zip_bytes(
-        override_files={
-            "reports/FilingIndicators.csv": "templateID,reported\nB_01.01,false\n"
-        }
+        override_files={"reports/FilingIndicators.csv": "templateID,reported\nB_01.01,false\n"}
     )
     rep_808 = validator.validate_zip_bytes(bad_808)
     assert rep_808.valid is False
