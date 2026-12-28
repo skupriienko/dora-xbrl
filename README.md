@@ -6,11 +6,11 @@
 
 **EU DORA Register of Information (RoI) xBRL-CSV Gate** — Catch EU DORA (ITS 2024/2956) 15-table Register of Information failures before NCA submission. Validates xBRL-CSV foreign keys, EUIDs, and ISO 17442 LEI checksums offline.
 
-## Why This Exists
+## The Problem: DORA RoI Rejections Before NCA Submission
 
 Financial entities face National Competent Authority rejections when DORA Register of Information xBRL-CSV exports contain broken foreign keys across the 15 templates or invalid ISO 17442 LEI mod-97-10 checksums. Fixing schema errors at filing time stalls regulatory reporting.
 
-## Quickstart & Verified Examples
+## Quickstart
 
 Install editable or from source in Python 3.11+:
 
@@ -37,6 +37,18 @@ See [docs/spec.md](docs/spec.md) for the full technical specification, schema ru
 - `rust/`: Pure Safe Rust (`#![forbid(unsafe_code)]`) crate for hot-path checks.
 - `examples/validate_sample_roi.py`: Runnable end-to-end verification script.
 - `tests/`: Unit, integration, property, and mutation/fuzz test suites.
+
+## Competitive Comparison Matrix
+
+
+| Dimension | **`dora-xbrl`** | Ad-Hoc Scripts | Commercial SaaS | General Frameworks |
+| :--- | :---: | :---: | :---: | :---: |
+| Local-First / Offline | Yes | Yes | No | Partial |
+| Deterministic Exit Codes | Yes | Inconsistent | Via API | Custom |
+| Structured JSON / SARIF | Yes | Ad-hoc | Yes | Custom |
+| Zero Mandatory Egress | Yes | Yes | Vendor-hosted | Yes |
+
+See [docs/COMPETITIVE_RESEARCH.md](docs/COMPETITIVE_RESEARCH.md) for full profiles and citations.
 
 ## When NOT to Use
 
