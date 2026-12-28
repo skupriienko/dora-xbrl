@@ -40,15 +40,15 @@ See [docs/spec.md](docs/spec.md) for the full technical specification, schema ru
 
 ## Competitive Comparison Matrix
 
-
-| Dimension | **`dora-xbrl`** | Ad-Hoc Scripts | Commercial SaaS | General Frameworks |
+| Dimension | `dora-xbrl` | `Arelle` (`arelleCmdLine`) | `Regnology` | `Workiva` |
 | :--- | :---: | :---: | :---: | :---: |
-| Local-First / Offline | Yes | Yes | No | Partial |
-| Deterministic Exit Codes | Yes | Inconsistent | Via API | Custom |
-| Structured JSON / SARIF | Yes | Ad-hoc | Yes | Custom |
-| Zero Mandatory Egress | Yes | Yes | Vendor-hosted | Yes |
+| Local-First / Offline | Yes (zero-egress) | Yes (CLI / Docker) | Enterprise cloud/on-prem | Cloud GRC platform |
+| Runtime Dependencies | Zero (`stdlib` + Safe Rust) | Python + XML/XBRL stack | Commercial platform | Enterprise GRC SaaS |
+| 15-Table RoI Foreign Keys + LEI mod-97-10 | Built-in | Via EBA DPM taxonomy | Built-in | Via GRC connectors |
+| Stdio MCP Server | Built-in (`dora-xbrl-mcp`) | None | None | None |
+| Full EBA DPM Formula Linkbase Exec | Partial (structural pre-flight) | Official reference engine | Full regulatory suite | Workflow + exports |
 
-See [docs/COMPETITIVE_RESEARCH.md](docs/COMPETITIVE_RESEARCH.md) for full profiles and citations.
+See [docs/COMPETITIVE_RESEARCH.md](docs/COMPETITIVE_RESEARCH.md) for full profiles and citations covering Regulation (EU) 2022/2554, Commission Implementing Regulation (EU) 2024/2956, EBA DPM 4.0, and OIM 1.0 xBRL-CSV.
 
 ## When NOT to Use
 

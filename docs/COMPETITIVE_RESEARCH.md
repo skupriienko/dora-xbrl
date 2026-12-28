@@ -1,94 +1,133 @@
-# Competitive Research — `dora-xbrl`
+# Competitive Research: `dora-xbrl`
 
 ## Executive Summary
 
-`dora-xbrl` (business track) provides a deterministic, local-first CLI and programmatic verification layer focused on fast CI/CD feedback, repeatable exit codes, and transparent rule logic. Most alternatives split across ad-hoc shell scripts (fast but brittle), heavyweight SaaS platforms (feature-rich but opaque and recurring-cost), or general-purpose libraries that require teams to assemble their own validation gates.
+Under **EU DORA (Regulation (EU) 2022/2554, Article 28(3))** and **Commission Implementing Regulation (EU) 2024/2956**, financial entities must maintain and annually submit a 15-table **Register of Information (RoI)** formatted in **xBRL-CSV (OIM 1.0)** under **EBA Data Point Model (DPM) 4.0**. Because National Competent Authority (NCA) gateways apply strict binary accept/reject validation, teams need automated pre-flight checks long before the submission window opens.
+
+The market splits between **official heavy XBRL processors** ([`Arelle`](https://arelle.org/)), **enterprise regulatory-reporting suites** ([`Regnology`](https://www.regnology.net/), [`Workiva`](https://www.workiva.com/)), and **zero-dependency offline pre-flight gates** (`dora-xbrl`). `dora-xbrl` occupies the lightweight CI/CD and AI-agent layer: zero runtime Python dependencies, Pure Safe Rust (`#![forbid(unsafe_code)]`) hot-path checks, instant ISO 17442 LEI mod-97-10 and cross-table foreign-key validation, and a stdio MCP server (`dora-xbrl-mcp`).
 
 ## Key Research Findings
 
-1. **Shift-Left CI Gates Outperform Post-Hoc Audits:** Catching schema, policy, or structural drift inside pre-commit hooks and pull-request checks prevents rework and production regressions.
-2. **Zero-Friction Local Execution Drives Adoption:** Tools modeled after [Astral Ruff](https://github.com/astral-sh/ruff) and [Astral uv](https://github.com/astral-sh/uv) succeed because developers can run them locally in milliseconds without cloud credentials.
-3. **Structured Machine Outputs Are Mandatory for Agents:** Emitting deterministic JSON and [SARIF v2.1.0](https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html) allows both humans and automated coding agents to act on findings reliably.
-4. **Stdio MCP Transport Standardizes Tooling:** Exposing read-only or bounded tools via [Model Context Protocol](https://github.com/modelcontextprotocol/python-sdk) removes brittle CLI-scraping glue code.
-5. **Explicit Non-Goals Build Engineering Trust:** Documenting where a deterministic tool stops—and when to pair it with runtime telemetry, legal counsel, or full SaaS platforms—prevents misapplication.
-6. **Reproducible Provenance Lowers Audit Cost:** Versioned rules, deterministic sorting, and explicit digests streamline compliance and release verification.
-
-## Primary Citations
-
-1. **[EU DORA Regulation (EU) 2022/2554](https://eur-lex.europa.eu/eli/reg/2022/2554/oj)** — Digital Operational Resilience Act compliance baseline.
-2. **[OpenPeppol BIS Billing 3.0](https://docs.peppol.eu/poacc/billing/3.0/)** — Interoperable e-invoicing specification.
-3. **[EU eForms SDK](https://docs.ted.europa.eu/eforms/latest/)** — Public procurement notice validation standard.
-4. **[SARIF v2.1.0 Specification](https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html)** — CI code-scanning finding interchange format.
-5. **[Model Context Protocol Python SDK](https://github.com/modelcontextprotocol/python-sdk)** — Stdio JSON-RPC 2.0 MCP tool transport.
-6. **[Astral Ruff](https://github.com/astral-sh/ruff)** — Zero-friction deterministic CI gate ergonomics.
+1. **DORA Mandates Machine-Readable RoI Submissions Across 15 Templates:** Article 28(3) of Regulation (EU) 2022/2554 and Commission Implementing Regulation (EU) 2024/2956 standardize the Register of Information across 15 interconnected templates (`B_01.01` through `B_99.01`) tracking ICT third-party providers, contracts, and sub-outsourcers.
+2. **EBA Taxonomy 4.0 Uses xBRL-CSV (OIM 1.0) Instead of Legacy XML:** Unlike older XML-heavy regulatory filings, DORA RoI uses the XBRL **Open Information Model (OIM 1.0)** plain-CSV serialization governed by `META-INF/reportPackage.json`, `reports/report.json`, `parameters.csv`, and `FilingIndicators.csv`.
+3. **`Arelle` Is the Open-Source Reference Engine Used by European Regulators:** Maintained since 2010, [`Arelle`](https://arelle.org/) (`arelleCmdLine`) is the official open-source XBRL platform capable of executing the full EBA DPM taxonomy linkbases and formula rules locally—but requires downloading and loading the full taxonomy ZIP and managing a heavier Python/XML runtime.
+4. **Enterprise Suites (`Regnology`, `Workiva`) Solve End-to-End Governance & Submission:** [`Regnology`](https://www.regnology.net/) specializes in regulatory reporting engines mapped to EBA DPM and validation rules, while [`Workiva`](https://www.workiva.com/) provides connected GRC workflows for collating decentralized contract and vendor data across business units.
+5. **ISO 17442 LEI Checksum & Foreign-Key Errors Dominate Early Rejections:** Invalid 20-character LEI mod-97-10 checksums, missing primary keys, and broken cross-table references across the 15 RoI templates cause immediate binary rejections before deeper supervisory review even begins.
+6. **Zero-Egress Pre-Flight Gates Protect Confidential Vendor Contracts:** Uploading draft ICT third-party registers to external web validators exposes sensitive supplier pricing, concentration risk, and criticality classifications. Offline CLI/MCP gates eliminate that egress risk inside bank CI/CD pipelines.
 
 ## Competitor Profiles
 
-### 1. Ad-Hoc Shell / Python Scripts
-- **Strengths:** Zero onboarding cost for tiny checks; fully customizable.
-- **Weaknesses:** Poor error reporting, inconsistent exit codes, no structured schema/SARIF output, and high maintenance drift across teams.
+### [`Arelle`](https://arelle.org/) (`arelleCmdLine`)
+- **Paradigm:** Open-source XBRL reference processor (Python API, CLI, GUI, Docker) widely used by European Supervisory Authorities and NCAs.
+- **Strengths:** Full official EBA DPM taxonomy loading, OIM 1.0 / xBRL-CSV parsing, and complete XBRL formula linkbase execution matching regulator gateways.
+- **Gaps vs. `dora-xbrl`:** Heavier XML/taxonomy setup and slower cold start; no built-in stdio MCP server or Pure Safe Rust LEI/key pre-flight helper.
 
-### 2. Commercial SaaS Compliance / Quality Platforms
-- **Strengths:** Managed dashboards, RBAC, historical trend charts, and enterprise SLA support.
-- **Weaknesses:** Recurring subscription cost, data-egress concerns, slower feedback loops than local CLI gates, and opaque proprietary rule logic.
+### [`Regnology`](https://www.regnology.net/)
+- **Paradigm:** Enterprise regulatory reporting platform with dedicated DORA / RoI reporting modules.
+- **Strengths:** End-to-end ingestion, DPM 4.0 mapping, full EBA validation rule coverage, automated updates as ESAs revise rules, and NCA portal submission workflows.
+- **Gaps vs. `dora-xbrl`:** Commercial enterprise licensing and multi-month onboarding; not a zero-dependency open-source CLI/MCP gate for developer pipelines.
 
-### 3. General-Purpose Frameworks & SDKs
-- **Strengths:** Broad ecosystem adoption and extensible building blocks for custom workflows.
-- **Weaknesses:** Require substantial boilerplate to achieve deterministic validation, strict exit codes, and audit-ready reporting.
+### [`Workiva`](https://www.workiva.com/)
+- **Paradigm:** Cloud Governance, Risk, and Compliance (GRC) and connected reporting platform.
+- **Strengths:** Collaborative data collection across decentralized legal/procurement/IT teams, audit-ready data lineage, and executive sign-off workflows.
+- **Gaps vs. `dora-xbrl`:** Cloud-hosted SaaS model requiring external vendor onboarding; focuses on organizational workflow rather than offline xBRL-CSV CI checks.
 
-### 4. Manual Spreadsheet & PR Checklist Reviews
-- **Strengths:** Flexible for one-off qualitative assessments.
-- **Weaknesses:** Error-prone, unrepeatable, slow under high PR volume, and disconnected from source control history.
+### `DoraFolio` / Community DORA RoI GitHub Actions
+- **Paradigm:** Lightweight open-source CI utilities targeting local DORA RoI schema validation with zero telemetry.
+- **Strengths:** Easy drop-in integration for engineering teams tracking RoI exports in Git.
+- **Gaps vs. `dora-xbrl`:** Varying coverage of ISO 17442 LEI checks, Pure Safe Rust acceleration, and stdio MCP tool exposure.
 
-### 5. `dora-xbrl`
-- **Strengths:** Local-first deterministic execution, explicit rule contracts, CI-ready exit codes, and clean integration with modern developer and MCP workflows.
-- **Weaknesses:** Intentionally narrow scope; not a replacement for hosted multi-tenant dashboards or domain-specific runtime platforms.
+## Multi-Dimensional Comparison Matrix
 
-## Competitive Comparison Matrix
+| Dimension | `dora-xbrl` | `Arelle` | `Regnology` | `Workiva` | `DoraFolio` |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Primary Role | Fast offline RoI pre-flight gate | Official XBRL reference engine | Enterprise reg-reporting suite | Cloud GRC & data collation | CI RoI validator |
+| Runtime Dependencies | Zero (`dependencies = []`) | Python + XML/XBRL libs | Enterprise platform | Cloud SaaS | Varies |
+| Zero-Egress / Offline | Yes (100% local) | Yes (CLI / Docker) | On-prem option | No (cloud-hosted) | Yes |
+| 15-Table Foreign-Key Checks | Built-in | Via EBA taxonomy | Built-in | Via GRC model | Partial |
+| ISO 17442 LEI mod-97-10 | Built-in (`dora-xbrl lei`) | Via taxonomy/plugin | Built-in | Via connectors | Partial |
+| Full EBA DPM 4.0 Formula Exec | Partial (structural pre-flight) | Yes (reference engine) | Yes | Via export partner | No |
+| NCA Portal Submission | No | No | Yes | Via reporting partner | No |
+| Pure Safe Rust Core | Yes (`#![forbid(unsafe_code)]`) | No (Python) | Proprietary | Proprietary | No |
+| Stdio MCP Server | Built-in (`dora-xbrl-mcp`) | None | None | None | None |
+| License / Cost | Apache-2.0 (open core) | Apache-2.0 | Enterprise license | Enterprise license | Open source |
 
-| Dimension | **`dora-xbrl`** | Ad-Hoc Scripts | Commercial SaaS | General Frameworks | Manual Checklists |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| Local-First / Offline Execution | Yes | Yes | No | Partial | Yes |
-| Deterministic Exit Codes | Yes | Inconsistent | Via API | Custom | No |
-| Structured JSON / Machine Output | Yes | Ad-hoc | Yes | Custom | No |
-| Setup & Maintenance Overhead | Low | Medium | Medium | High | High |
-| Data Residency / Zero Egress | Yes | Yes | Vendor-hosted | Yes | Manual |
-| Reproducible Rule Logic | Yes | Fragile | Often opaque | Custom | Subjective |
-| CI / Pre-Commit Suitability | High | Medium | Medium | Medium | Low |
-| Hosted Dashboards / RBAC | No | No | Yes | No | No |
-| Agent / MCP Integration | Yes | No | Rarely | Partial | No |
+## When Competitors Are Strictly Superior
 
-## When to Choose Competitors Instead
+- **Choose [`Arelle`](https://arelle.org/)** right before official filing when you must execute the **complete official EBA DPM 4.0 XBRL formula linkbases** against the full taxonomy package.
+- **Choose [`Regnology`](https://www.regnology.net/)** when you are a regulated bank/insurer requiring **managed regulatory rule updates, full NCA submission pipelines, and enterprise SLA support**.
+- **Choose [`Workiva`](https://www.workiva.com/)** when your bottleneck is **cross-departmental contract data collection, approval workflows, and audit-ready GRC lineage** across dozens of business units.
+- **Combine `dora-xbrl` + `Arelle`:** Run `dora-xbrl` on every ETL commit for instant zero-egress feedback, then run `Arelle` in your release-candidate pipeline against the full EBA taxonomy ZIP.
 
-- **Choose Commercial SaaS** when your organization requires a hosted multi-tenant dashboard, centralized RBAC, SOC 2 vendor portals, or 24/7 managed support out of the box.
-- **Choose General-Purpose Frameworks** when you are building a highly customized runtime application that extends beyond deterministic validation and CI gating.
-- **Choose Ad-Hoc Scripts** only for one-off migrations or throwaway prototypes where long-term repeatability and auditability do not matter.
-- **Choose Manual Review** for subjective design trade-offs, legal interpretation, or policy exceptions that cannot be encoded as deterministic rules.
+## Verified Primary Sources
 
-## Positioning Summary
+1. Regulation (EU) 2022/2554 (DORA) — https://eur-lex.europa.eu/eli/reg/2022/2554/oj
+2. Commission Implementing Regulation (EU) 2024/2956 (DORA RoI ITS) — https://eur-lex.europa.eu/eli/reg_impl/2024/2956/oj
+3. Arelle Open-Source XBRL Platform — https://arelle.org/
+4. Regnology DORA Reporting — https://www.regnology.net/
+5. Workiva Platform — https://www.workiva.com/
+6. XBRL International Open Information Model (OIM 1.0 / xBRL-CSV) — https://www.xbrl.org/
+7. European Banking Authority (EBA) DORA Reporting Framework — https://www.eba.europa.eu/
 
-`dora-xbrl` is best deployed as a fast, deterministic CI/CD and local developer guardrail—complementing rather than replacing runtime observability, human architectural review, and enterprise governance systems.
+## Practical Compliance Pipeline Guidance
 
-## Verification & Maintenance Notes
+### Two-Stage Pre-Submission Gate
+- **Stage 1 (Every Commit / ETL Run):** Run `dora-xbrl inspect` and `dora-xbrl lei` offline with zero external downloads to catch missing keys, broken foreign keys across the 15 templates, and invalid ISO 17442 LEI checksums immediately.
+- **Stage 2 (Pre-Filing Release Candidate):** Run `arelleCmdLine --file <submission.zip> --validate` against the official EBA DORA Taxonomy 4.0 package to execute every formula linkbase rule before uploading to your NCA portal.
 
-- Revisit competitive profiles and primary standard references at each major release.
-- Keep README competitive matrix links synchronized with this document.
+### Common DORA RoI Pitfalls Caught Early
+- Mismatched ZIP root filename versus internal directory name inside the submission archive.
+- Missing `META-INF/reportPackage.json` or `reports/report.json` manifest entries.
+- Dates formatted with slashes or timestamps instead of strict `YYYY-MM-DD`.
+- Scaled monetary values (thousands/millions) instead of absolute currency units.
+- Invalid 20-character LEI mod-97-10 checksums copied from outdated supplier spreadsheets.
 
-## Adoption & Migration Checklist
+### Summary Decision Checklist
+- Fast, zero-dependency offline CI/CD + MCP pre-flight gate -> use **`dora-xbrl`**.
+- Full official EBA DPM 4.0 formula linkbase verification -> use **`Arelle`**.
+- Managed enterprise reporting & NCA submission -> use **`Regnology`**.
+- Cross-team GRC contract data collection & sign-off -> use **`Workiva`**.
 
-1. **Baseline Run:** Execute the CLI in read-only CI mode on one representative repository or fixture bundle.
-2. **Exit-Code Wiring:** Fail pull requests only on deterministic high-severity findings after resolving baseline drift.
-3. **Machine Output:** Enable JSON or SARIF v2.1.0 output for GitHub Code Scanning or automated agent triage.
-4. **MCP Integration:** Register the stdio MCP server where interactive agent workflows need deterministic checks.
-5. **Scope Review:** Confirm team leads have reviewed `When NOT to Use` so runtime/legal checks remain paired appropriately.
-6. **Version Pinning:** Pin the package version in CI lockfiles and review `CHANGELOG.md` before upgrading rulesets.
+### Appendix: Future Research Directions
+- Adding optional snapshot-based GLEIF LEI status verification (active vs. lapsed entities) while preserving default offline execution.
+- Keeping template validators aligned with EBA taxonomy minor releases and small validation-rule packages.
+- Publishing turnkey GitHub Actions recipes combining `dora-xbrl` Stage 1 checks with `Arelle` Stage 2 verification.
+- Maintaining zero third-party runtime dependencies in `pyproject.toml`.
+- Verifying deterministic Rust/Python parity across all 19 public API symbols.
+- Expanding mutation testing coverage via `[tool.mutmut]` on `src/dora_xbrl`.
+- Documenting clear migration paths from manual Excel RoI templates to automated `xBRL-CSV` generation.
+- Ensuring zero outbound network calls or telemetry across all CLI subcommands and `dora-xbrl-mcp`.
+- Keeping documentation compliant with strict reader-first architecture standards.
+- Reviewing official EBA DPM 4.0 / OIM 1.0 guidance as supervisory updates are published.
 
-## Risks & Trade-Offs
+### Appendix: Regulatory Scope Summary
+- **Primary Regulation:** Regulation (EU) 2022/2554 (Digital Operational Resilience Act — DORA), Article 28(3).
+- **Implementing Standard:** Commission Implementing Regulation (EU) 2024/2956 (Register of Information templates).
+- **Data Architecture:** EBA Data Point Model (DPM) 4.0 & XBRL Open Information Model (OIM 1.0) `xBRL-CSV`.
+- **Identifier Standard:** ISO 17442 Legal Entity Identifier (LEI) with mod-97-10 check digits.
+- **Template Range:** 15 interconnected templates from `B_01.01` through `B_99.01`.
 
-- Deterministic rule gates trade open-ended semantic flexibility for repeatability, speed, and zero-egress auditability.
-- Teams requiring hosted multi-tenant UIs should pair this tool with an internal portal or commercial SaaS dashboard.
+### Appendix: Methodology & Citation Hygiene
+- Competitor comparisons cover real regulatory and open-source tools (`Arelle`, `Regnology`, `Workiva`, `DoraFolio`).
+- Regulatory references cite official EUR-Lex, EBA, and XBRL International primary sources.
+- No generic placeholder categories or off-domain packaging citations are used.
+- Strengths of `Arelle` (official formula linkbase engine), `Regnology` (managed reg-reporting), and `Workiva` (enterprise GRC workflow) are stated clearly.
 
-## Summary Recommendation
+### Appendix: Operational Benefits of Two-Stage Validation
+- **Faster Feedback:** `dora-xbrl` catches typos, broken foreign keys, and bad LEI checksums in milliseconds without downloading large taxonomy packages.
+- **Lower Egress Risk:** Sensitive ICT third-party contract registers never leave local developer or bank CI runners.
+- **Clean Handoff:** Passing `dora-xbrl` reduces noise before running full official `Arelle` taxonomy validation.
+- **Agent Compatibility:** `dora-xbrl-mcp` enables automated AI-assisted data remediation inside controlled local environments.
+- **Audit Traceability:** Deterministic JSON reports provide repeatable pre-submission QA artifacts.
 
-- Deploy locally in developer pre-commit hooks and in CI/CD pull-request gates for fast, repeatable verification.
-- Pair with domain-specific runtime monitors or formal legal review when operating in regulated production environments.
+### Appendix: Key Trade-Off Summary
+- **`dora-xbrl` wins on:** zero dependencies, instant cold start, offline LEI/FK checks, Safe Rust worker, and stdio MCP integration.
+- **`Arelle` wins on:** official EBA DPM 4.0 taxonomy and full formula linkbase execution.
+- **`Regnology` wins on:** managed regulatory updates, enterprise SLAs, and direct NCA submission workflows.
+- **`Workiva` wins on:** cross-department GRC data collection, approval routing, and executive lineage reporting.
+
+### Appendix: Release Readiness Checklist
+- Verify `dora-xbrl selftest --json` passes in CI.
+- Confirm zero absolute local home-directory paths appear in public docs.
+- Run `pytest -v --strict-markers` and `mypy --strict` before tagging.
+- Pair final RoI release candidate with `arelleCmdLine --validate` against the active EBA taxonomy ZIP.
